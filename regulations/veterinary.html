@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/gmpify_favicon.png">
+<meta name="description" content="Free plain-language lookup library of US and EU veterinary regulations: new animal drugs, medicated feed, the Veterinary Feed Directive, animal food CGMP and EU veterinary law, with inspection context and common violation patterns.">
+<meta property="og:title" content="Veterinary Regulation Lookup - US and EU Animal Drug and Feed Regulations | GMPify">
+<meta property="og:description" content="Free plain-language lookup library of US and EU veterinary regulations: new animal drugs, medicated feed, the Veterinary Feed Directive, animal food CGMP and EU veterinary law, with inspection context and common violation patterns.">
+<meta property="og:url" content="https://gmpify.com/regulations/veterinary.html">
+<meta property="og:type" content="article">
+<title>Veterinary Regulation Lookup - US and EU Animal Drug and Feed Regulations | GMPify</title>
+<link rel="canonical" href="https://gmpify.com/regulations/veterinary.html">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D2B3E;--navy-card:#112d41;--teal:#00C2A8;--gold:#F5A623;
+  --light:#CAD8E8;--mid:#6E90A0;--white:#fff;--orange:#B84A00;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif
+}
+body{font-family:var(--font);background:var(--navy);color:var(--light);line-height:1.6}
+a{color:var(--teal);text-decoration:none}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+nav{background:rgba(13,43,62,0.97);backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(0,194,168,0.15)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1100px;margin:0 auto;padding:0 24px}
+.logo{font-size:1.4rem;font-weight:800;letter-spacing:-0.5px;color:var(--white)}
+.logo span:first-child{color:var(--teal)}
+.logo span:last-child{color:var(--white)}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center}
+.nav-links li{margin-right:24px}
+.nav-links li:last-child{margin-right:0}
+.nav-links a{font-size:0.88rem;font-weight:500;color:var(--light)}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{background:var(--teal);color:var(--navy)!important;padding:7px 18px;border-radius:6px;font-weight:700!important}
+.breadcrumb{font-size:0.82rem;color:var(--mid);margin:28px 0 16px}
+.breadcrumb a{color:var(--mid)}
+.breadcrumb a:hover{color:var(--teal)}
+.reg-hero{padding:8px 0 32px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.reg-tag{font-size:0.75rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.reg-hero h1{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:800;color:var(--white);line-height:1.3;margin-bottom:12px}
+.reg-hero .reg-sub{font-size:1rem;color:var(--mid)}
+.reg-section{padding:28px 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.reg-section:last-of-type{border-bottom:none}
+.reg-section h2{font-size:1.05rem;font-weight:800;color:var(--white);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.reg-section p{font-size:0.96rem;color:var(--light);line-height:1.75;margin-bottom:12px}
+.reg-section ul{margin:0 0 12px 20px;font-size:0.94rem;color:var(--light);line-height:1.8}
+.violation-box{background:rgba(229,62,62,0.07);border:1px solid rgba(229,62,62,0.25);border-radius:8px;padding:16px 20px}
+.violation-box h2{color:#FC8181}
+.related-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.related-tags a{background:rgba(0,194,168,0.08);border:1px solid rgba(0,194,168,0.2);border-radius:16px;padding:5px 14px;font-size:0.82rem;color:var(--teal)}
+.related-tags a:hover{background:rgba(0,194,168,0.15)}
+.disclaimer{font-size:0.78rem;color:var(--mid);font-style:italic;margin-top:8px}
+.ai-cta{background:linear-gradient(135deg,rgba(0,194,168,0.1),rgba(0,194,168,0.03));border:1px solid rgba(0,194,168,0.2);border-radius:12px;padding:24px 28px;margin:32px 0}
+.ai-cta h3{font-size:1rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.ai-cta p{font-size:0.88rem;color:var(--mid);margin-bottom:14px}
+.btn-primary{display:inline-block;background:var(--teal);color:var(--navy);font-weight:700;padding:10px 22px;border-radius:8px;font-size:0.88rem}
+.btn-primary:hover{background:#00a892;color:var(--navy)}
+.index-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 40px}
+.index-card{background:var(--navy-card);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:16px 20px}
+.index-card a{font-weight:700;color:var(--white);font-size:0.95rem}
+.index-card a:hover{color:var(--teal)}
+.index-card p{font-size:0.82rem;color:var(--mid);margin-top:6px}
+.index-cat{font-size:0.7rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:24px;margin-top:8px}
+footer{padding:40px 0 28px;border-top:1px solid rgba(255,255,255,0.07);margin-top:48px}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:0.8rem;color:var(--mid);max-width:1100px;margin:0 auto;padding:0 24px}
+@media(max-width:768px){.nav-links{display:none}.index-grid{grid-template-columns:1fr}}
+
+.rc-switch{display:flex;gap:8px;margin:24px 0 4px;flex-wrap:wrap}
+.rc-switch a{display:inline-flex;gap:8px;align-items:center;padding:9px 20px;border-radius:24px;border:1px solid rgba(255,255,255,0.15);font-size:0.92rem;font-weight:700;color:var(--light)}
+.rc-switch a span{font-size:0.76rem;background:rgba(255,255,255,0.1);border-radius:10px;padding:1px 8px}
+.rc-switch a.rc-on{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+.rc-switch a.rc-on span{background:rgba(13,43,62,0.18);color:var(--navy)}
+.rc-switch a:not(.rc-on):hover{border-color:var(--teal);color:var(--white)}
+.rc-search{margin:20px 0 4px}
+.rc-search input{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:var(--navy-card);color:var(--white);font-size:0.95rem;font-family:var(--font)}
+.rc-search input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.rc-filter{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.rc-btn{display:inline-flex;gap:8px;align-items:center;background:var(--navy-card);border:1px solid rgba(255,255,255,0.12);color:var(--light);font-size:0.86rem;font-weight:600;padding:8px 16px;border-radius:20px;cursor:pointer;font-family:var(--font);transition:all .15s}
+.rc-btn span{font-size:0.74rem;opacity:.75}
+.rc-btn:hover{border-color:var(--teal);color:var(--white)}
+.rc-btn.rc-active{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+.rc-btn.rc-active span{opacity:.9}
+.rc-subs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px}
+.rc-subs[hidden]{display:none}
+.rc-subs .rc-btn{font-size:0.8rem;padding:6px 13px;border-radius:16px}
+.rc-subs .rc-btn.rc-active{background:rgba(0,194,168,0.18);border-color:var(--teal);color:var(--white)}
+.rc-status{font-size:0.84rem;color:var(--mid);margin:12px 0 0}
+.rc-cat{padding-top:30px;scroll-margin-top:80px}
+.rc-cat h2{font-size:1.5rem;font-weight:800;color:var(--white);display:flex;gap:10px;align-items:center}
+.rc-cat h2 span,.rc-group h3 span{font-size:0.78rem;font-weight:700;color:var(--mid);background:rgba(255,255,255,0.06);border-radius:10px;padding:2px 10px}
+.rc-desc{font-size:0.92rem;color:var(--mid);margin:6px 0 4px}
+.rc-group h3{font-size:1rem;font-weight:700;color:var(--teal);margin-top:22px;display:flex;gap:10px;align-items:center}
+.rc-group .index-grid{margin:12px 0 8px}
+.rc-empty{display:none;margin:32px 0;color:var(--mid)}
+.rc-hide{display:none!important}
+</style>
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+<nav class="gx-nav" aria-label="Main">
+  <div class="gx-inner">
+    <a href="/" class="gx-logo"><span>GMP</span><span>ify</span></a>
+    <ul class="gx-links">
+      <li class="gx-dd"><a href="/#courses" aria-haspopup="true">Courses</a>
+        <ul class="gx-menu">
+          <li><a href="/#courses">Pharmaceutical</a></li>
+          <li><a href="/cannabis.html">Cannabis</a></li>
+          <li><a href="/food.html">Food</a></li>
+          <li><a href="/vet.html">Veterinary</a></li>
+          <li><a href="/supplements.html">Supplements</a></li>
+        </ul>
+      </li>
+      <li><a href="/#why">Why GMPify</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/regulations/">Regulations</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/tools.html" class="gx-gold">Tools</a></li>
+      <li class="gx-dd"><a href="/gmp-maps.html" aria-haspopup="true">Process Maps</a>
+        <ul class="gx-menu">
+          <li><a href="/gmp-maps.html">Pharmaceutical</a></li>
+          <li><a href="/food-gmp-maps.html">Food</a></li>
+          <li><a href="/supplement-gmp-maps.html">Supplement</a></li>
+          <li><a href="/medical-device-gmp-maps.html">Medical Device</a></li>
+        </ul>
+      </li>
+      <li><a href="https://buy.stripe.com/6oUbJ2cfw4fCeJq4U14Ja00" class="gx-cta">Start learning</a></li>
+    </ul>
+    <button class="gx-burger" type="button" aria-label="Open menu" aria-expanded="false" onclick="var m=document.getElementById('gxMobile');var o=m.classList.toggle('gx-open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+  </div>
+  <div class="gx-mobile" id="gxMobile">
+    <a href="/#courses">Courses</a>
+    <a href="/#courses" class="gx-sub">Pharmaceutical courses</a>
+    <a href="/cannabis.html" class="gx-sub">Cannabis courses</a>
+    <a href="/food.html" class="gx-sub">Food courses</a>
+    <a href="/vet.html" class="gx-sub">Veterinary courses</a>
+    <a href="/supplements.html" class="gx-sub">Supplement courses</a>
+    <a href="/#why">Why GMPify</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/regulations/">Regulations</a>
+    <a href="/about.html">About</a>
+    <a href="/tools.html" class="gx-gold">Tools</a>
+    <a href="/gmp-maps.html">Process Maps</a>
+    <a href="/gmp-maps.html" class="gx-sub">Pharmaceutical maps</a>
+    <a href="/food-gmp-maps.html" class="gx-sub">Food maps</a>
+    <a href="/supplement-gmp-maps.html" class="gx-sub">Supplement maps</a>
+    <a href="/medical-device-gmp-maps.html" class="gx-sub">Medical device maps</a>
+    <a href="https://buy.stripe.com/6oUbJ2cfw4fCeJq4U14Ja00" class="gx-cta">Start learning</a>
+  </div>
+</nav>
+
+<div class="container" id="top">
+  <div class="breadcrumb"><a href="/regulations/">Regulations</a> &nbsp;/&nbsp; Veterinary</div>
+  <div class="reg-hero">
+    <div class="reg-tag">Regulation Library</div>
+    <h1>Veterinary Regulation Lookup</h1>
+    <p class="reg-sub">Plain-language explanations of 50 key US and EU veterinary regulations covering animal drugs, medicated feed and animal food, with inspection context and common violation patterns. Free and always growing.</p>
+  </div>
+  <div class="rc-switch"><a href="/regulations/">Pharmaceutical<span>406</span></a><a href="/regulations/food.html">Food<span>134</span></a><a href="/regulations/veterinary.html" class="rc-on">Veterinary<span>50</span></a></div>
+  <div class="rc-search"><input type="search" id="rcSearch" placeholder="Search, e.g. 558.6 or feed" aria-label="Search regulations"></div>
+  <div class="rc-filter" id="rcCats" role="group" aria-label="Regulation categories"><button type="button" class="rc-btn rc-active" data-cat="all" aria-pressed="true">All <span>50</span></button><button type="button" class="rc-btn" data-cat="usvet" aria-pressed="false">US Veterinary <span>30</span></button><button type="button" class="rc-btn" data-cat="euvet" aria-pressed="false">EU Veterinary <span>20</span></button></div><div class="rc-subs" data-for="usvet" role="group" aria-label="US Veterinary sub-categories" hidden><button type="button" class="rc-btn rc-active" data-group="all" aria-pressed="true">All <span>30</span></button><button type="button" class="rc-btn" data-group="New Animal Drug Applications and Approval" aria-pressed="false">New Animal Drug Applications and Approval <span>16</span></button><button type="button" class="rc-btn" data-group="Medicated Feed and Animal Feed" aria-pressed="false">Medicated Feed and Animal Feed <span>12</span></button><button type="button" class="rc-btn" data-group="Extralabel Use and Residue Tolerances" aria-pressed="false">Extralabel Use and Residue Tolerances <span>2</span></button></div><div class="rc-subs" data-for="euvet" role="group" aria-label="EU Veterinary sub-categories" hidden><button type="button" class="rc-btn rc-active" data-group="all" aria-pressed="true">All <span>20</span></button><button type="button" class="rc-btn" data-group="Veterinary Medicines and Residues" aria-pressed="false">Veterinary Medicines and Residues <span>9</span></button><button type="button" class="rc-btn" data-group="Animal Health and Disease" aria-pressed="false">Animal Health and Disease <span>4</span></button><button type="button" class="rc-btn" data-group="Animal Welfare" aria-pressed="false">Animal Welfare <span>4</span></button><button type="button" class="rc-btn" data-group="Animal Feed and Nutrition" aria-pressed="false">Animal Feed and Nutrition <span>3</span></button></div>
+  <p class="rc-status" id="rcStatus" aria-live="polite"></p>
+  <p class="rc-empty" id="rcEmpty">No regulations match your filters. Try a different category or clear the search.</p>
+  <section class="rc-cat" id="usvet" data-cat="usvet"><h2>US Veterinary <span>30</span></h2><p class="rc-desc">New animal drug approval, medicated feed and animal food CGMP, the Veterinary Feed Directive, extralabel use and residue tolerances.</p><div class="rc-group" data-group="New Animal Drug Applications and Approval"><h3>New Animal Drug Applications and Approval <span>16</span></h3><div class="index-grid"><div class="index-card"><a href="/regulations/21-cfr-514-1.html">21 CFR 514.1</a><p>Applications</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-514-4.html">21 CFR 514.4</a><p>Substantial Evidence</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-514-6.html">21 CFR 514.6</a><p>Amended Applications</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-514-8.html">21 CFR 514.8</a><p>Supplements and Other Changes to an Approved Application</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-514-80.html">21 CFR 514.80</a><p>Records and Reports Concerning Experience with Approved New Animal Drugs</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-514-105.html">21 CFR 514.105</a><p>Approval of NADAs and ANADAs</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-514-111.html">21 CFR 514.111</a><p>Refusal to Approve a New Animal Drug Application</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-514-115.html">21 CFR 514.115</a><p>Withdrawal of Approval of Applications</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-514-117.html">21 CFR 514.117</a><p>Adequate and Well-Controlled Studies</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-510.html">21 CFR Part 510</a><p>New Animal Drugs</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-511.html">21 CFR Part 511</a><p>New Animal Drugs for Investigational Use</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-514.html">21 CFR Part 514</a><p>New Animal Drug Applications</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-516.html">21 CFR Part 516</a><p>New Animal Drugs for Minor Use and Minor Species</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-520.html">21 CFR Part 520</a><p>Oral Dosage Form New Animal Drugs</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-522.html">21 CFR Part 522</a><p>Implantation or Injectable Dosage Form New Animal Drugs</p></div>
+<div class="index-card"><a href="/regulations/fdca-section-512.html">FD&C Act Section 512</a><p>New Animal Drugs</p></div>
+</div></div><div class="rc-group" data-group="Medicated Feed and Animal Feed"><h3>Medicated Feed and Animal Feed <span>12</span></h3><div class="index-grid"><div class="index-card"><a href="/regulations/21-cfr-558-6.html">21 CFR 558.6</a><p>Veterinary Feed Directive</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-225.html">21 CFR Part 225</a><p>Current Good Manufacturing Practice for Medicated Feeds</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-226.html">21 CFR Part 226</a><p>Current Good Manufacturing Practice for Type A Medicated Articles</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-507.html">21 CFR Part 507</a><p>CGMP, Hazard Analysis and Risk-Based Preventive Controls for Food for Animals</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-515.html">21 CFR Part 515</a><p>Medicated Feed Mill License</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-558.html">21 CFR Part 558</a><p>New Animal Drugs for Use in Animal Feeds</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-573.html">21 CFR Part 573</a><p>Food Additives Permitted in Feed and Drinking Water of Animals</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-579.html">21 CFR Part 579</a><p>Irradiation in the Production, Processing and Handling of Animal Feed and Pet Food</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-582.html">21 CFR Part 582</a><p>Substances Generally Recognized as Safe in Animal Feed</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-584.html">21 CFR Part 584</a><p>Food Substances Affirmed as Generally Recognized as Safe in Feed and Drinking Water of Animals</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-589.html">21 CFR Part 589</a><p>Substances Prohibited from Use in Animal Food or Feed</p></div>
+<div class="index-card"><a href="/regulations/fdca-section-504.html">FD&C Act Section 504</a><p>Veterinary Feed Directive Drugs</p></div>
+</div></div><div class="rc-group" data-group="Extralabel Use and Residue Tolerances"><h3>Extralabel Use and Residue Tolerances <span>2</span></h3><div class="index-grid"><div class="index-card"><a href="/regulations/21-cfr-part-530.html">21 CFR Part 530</a><p>Extralabel Drug Use in Animals</p></div>
+<div class="index-card"><a href="/regulations/21-cfr-part-556.html">21 CFR Part 556</a><p>Tolerances for Residues of New Animal Drugs in Food</p></div>
+</div></div></section><section class="rc-cat" id="euvet" data-cat="euvet"><h2>EU Veterinary <span>20</span></h2><p class="rc-desc">Veterinary medicinal products, animal health, animal welfare and animal feed.</p><div class="rc-group" data-group="Veterinary Medicines and Residues"><h3>Veterinary Medicines and Residues <span>9</span></h3><div class="index-grid"><div class="index-card"><a href="/regulations/eu-directive-96-22-ec.html">EU Directive 96/22/EC</a><p>Prohibition of Hormonal and Thyrostatic Substances and Beta-Agonists in Farm Animals</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-37-2010.html">EU Regulation (EU) No 37/2010</a><p>Pharmacologically Active Substances and Their Classification Regarding Maximum Residue Limits</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-470-2009.html">EU Regulation (EC) No 470/2009</a><p>Residue Limits of Pharmacologically Active Substances in Foodstuffs of Animal Origin</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-2019-4.html">EU Regulation (EU) 2019/4</a><p>Manufacture, Placing on the Market and Use of Medicated Feed</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-2019-6.html">EU Regulation (EU) 2019/6</a><p>Veterinary Medicinal Products</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-2021-1760.html">EU Delegated Regulation (EU) 2021/1760</a><p>Criteria for Antimicrobials Reserved for Human Treatment</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-2022-1255.html">EU Implementing Regulation (EU) 2022/1255</a><p>List of Antimicrobials Reserved for Treatment of Certain Infections in Humans</p></div>
+<div class="index-card"><a href="/regulations/eu-veterinary-manufacturing-gmp.html">EU Veterinary Manufacturing and GMP (Regulation (EU) 2019/6)</a><p>Manufacturing Authorisation and Good Manufacturing Practice for Veterinary Medicines</p></div>
+<div class="index-card"><a href="/regulations/eu-veterinary-pharmacovigilance.html">EU Veterinary Pharmacovigilance (Regulation (EU) 2019/6)</a><p>Pharmacovigilance for Veterinary Medicinal Products</p></div>
+</div></div><div class="rc-group" data-group="Animal Health and Disease"><h3>Animal Health and Disease <span>4</span></h3><div class="index-grid"><div class="index-card"><a href="/regulations/eu-regulation-2016-429.html">EU Regulation (EU) 2016/429</a><p>Transmissible Animal Diseases (Animal Health Law)</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-2020-687.html">EU Delegated Regulation (EU) 2020/687</a><p>Rules for the Prevention and Control of Certain Listed Diseases</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-2020-688.html">EU Delegated Regulation (EU) 2020/688</a><p>Animal Health Requirements for Movements Within the Union of Terrestrial Animals and Hatching Eggs</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-2020-692.html">EU Delegated Regulation (EU) 2020/692</a><p>Entry into the Union of Consignments of Certain Animals, Germinal Products and Products of Animal Origin</p></div>
+</div></div><div class="rc-group" data-group="Animal Welfare"><h3>Animal Welfare <span>4</span></h3><div class="index-grid"><div class="index-card"><a href="/regulations/eu-directive-98-58-ec.html">EU Directive 98/58/EC</a><p>Protection of Animals Kept for Farming Purposes</p></div>
+<div class="index-card"><a href="/regulations/eu-directive-2010-63-eu.html">EU Directive 2010/63/EU</a><p>Protection of Animals Used for Scientific Purposes</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-1-2005.html">EU Regulation (EC) No 1/2005</a><p>Protection of Animals During Transport</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-1099-2009.html">EU Regulation (EC) No 1099/2009</a><p>Protection of Animals at the Time of Killing</p></div>
+</div></div><div class="rc-group" data-group="Animal Feed and Nutrition"><h3>Animal Feed and Nutrition <span>3</span></h3><div class="index-grid"><div class="index-card"><a href="/regulations/eu-regulation-183-2005.html">EU Regulation (EC) No 183/2005</a><p>Requirements for Feed Hygiene</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-767-2009.html">EU Regulation (EC) No 767/2009</a><p>Placing on the Market and Use of Feed</p></div>
+<div class="index-card"><a href="/regulations/eu-regulation-1831-2003.html">EU Regulation (EC) No 1831/2003</a><p>Additives for Use in Animal Nutrition</p></div>
+</div></div></section>
+<div class="ai-cta">
+    <h3>Want a deeper, interactive breakdown?</h3>
+    <p>GMPify's Regulation Explainer tool gives subscribers an AI-powered analysis of any 21 CFR, EU GMP, USP or ICH reference, with live inspection context.</p>
+    <a href="https://gmpify-tools.netlify.app/" class="btn-primary">Try the Regulation Explainer &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <span>&copy; 2026 GMPify. All rights reserved. &nbsp;&middot;&nbsp; <a href="/privacy.html" style="color:var(--mid);">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms.html" style="color:var(--mid);">Terms of Service</a></span>
+    <span><a href="/" style="color:var(--mid);">gmpify.com</a> &middot; <a href="https://learn.gmpify.com" style="color:var(--mid);">learn.gmpify.com</a></span>
+  </div>
+</footer>
+<script>
+(function(){
+var cats=document.querySelectorAll('#rcCats .rc-btn'),subWraps=document.querySelectorAll('.rc-subs'),input=document.getElementById('rcSearch'),status=document.getElementById('rcStatus'),empty=document.getElementById('rcEmpty');
+var st={cat:'all',group:'all'};
+function setPressed(list,val,attr){list.forEach(function(b){var on=b.getAttribute(attr)===val;b.classList.toggle('rc-active',on);b.setAttribute('aria-pressed',on?'true':'false');});}
+function apply(){
+  var q=(input.value||'').trim().toLowerCase(),shown=0;
+  document.querySelectorAll('.rc-cat').forEach(function(sec){
+    var catOk=st.cat==='all'||sec.getAttribute('data-cat')===st.cat,secAny=false;
+    sec.querySelectorAll('.rc-group').forEach(function(g){
+      var grpOk=catOk&&(st.group==='all'||st.cat==='all'||g.getAttribute('data-group')===st.group),gAny=false;
+      g.querySelectorAll('.index-card').forEach(function(c){
+        var m=grpOk&&(!q||c.textContent.toLowerCase().indexOf(q)>-1);
+        c.classList.toggle('rc-hide',!m); if(m){gAny=true;shown++;}
+      });
+      g.classList.toggle('rc-hide',!gAny); if(gAny)secAny=true;
+    });
+    sec.classList.toggle('rc-hide',!secAny);
+  });
+  var total=document.querySelectorAll('.index-card').length;
+  status.textContent=(shown===total)?('Showing all '+total+' regulations'):('Showing '+shown+' of '+total+' regulations');
+  empty.style.display=shown?'none':'block';
+}
+function pickCat(c){
+  st.cat=c;st.group='all';setPressed(cats,c,'data-cat');
+  subWraps.forEach(function(w){var on=w.getAttribute('data-for')===c;w.hidden=!on;if(on)setPressed(w.querySelectorAll('.rc-btn'),'all','data-group');});
+  apply();
+  try{history.replaceState(null,'',c==='all'?location.pathname+location.search:'#'+c);}catch(e){}
+}
+cats.forEach(function(b){b.addEventListener('click',function(){pickCat(b.getAttribute('data-cat'));});});
+subWraps.forEach(function(w){w.querySelectorAll('.rc-btn').forEach(function(b){b.addEventListener('click',function(){st.group=b.getAttribute('data-group');setPressed(w.querySelectorAll('.rc-btn'),st.group,'data-group');apply();});});});
+input.addEventListener('input',apply);
+var h=(location.hash||'').replace('#','');
+var valid=Array.prototype.map.call(cats,function(b){return b.getAttribute('data-cat');});
+pickCat(valid.indexOf(h)>-1?h:'all');
+window.addEventListener('hashchange',function(){var x=(location.hash||'').replace('#','');if(valid.indexOf(x)>-1&&x!==st.cat)pickCat(x);});
+})();
+</script>
+</body>
+</html>
