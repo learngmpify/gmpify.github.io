@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Device UDI and Labeling Workflow | GMPify Training</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --navy:    #0A1520;
+    --navy2:   #0E1C2C;
+    --teal:    #00C2A8;
+    --gold:    #F5A623;
+    --amber:   #F97316;
+    --red:     #E53E3E;
+    --green:   #22C55E;
+    --light:   #CAD8E8;
+    --mid:     #6E90A0;
+    --white:   #FFFFFF;
+    --c1:      #081828;
+    --c2:      #181008;
+    --c3:      #082018;
+    --c4:      #180820;
+    --c1acc:   #38BDF8;
+    --c2acc:   #FB923C;
+    --c3acc:   #34D399;
+    --c4acc:   #E879F9;
+    --font: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--navy);color:var(--light);min-height:100vh}
+
+  .header{
+    background:linear-gradient(135deg,#050E18 0%,#0A1520 60%,#081020 100%);
+    border-bottom:2px solid var(--c1acc);
+    padding:28px 40px 24px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+  }
+  .header-left{flex:1}
+  .logo{font-size:1.05rem;font-weight:800;letter-spacing:-0.3px;margin-bottom:10px}
+  .logo span:first-child{color:var(--teal)}
+  .logo span:last-child{color:var(--white)}
+  .header h1{font-size:1.75rem;font-weight:800;color:var(--white);line-height:1.15;letter-spacing:-0.5px;margin-bottom:6px}
+  .header h1 em{color:var(--c1acc);font-style:normal}
+  .header-sub{font-size:0.82rem;color:var(--mid);font-family:var(--mono);letter-spacing:0.5px}
+  .header-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+  .reg-badge{background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:6px;padding:6px 12px;font-size:0.72rem;font-family:var(--mono);color:var(--c1acc);letter-spacing:0.5px;text-align:right;line-height:1.6}
+  .stat-badge{background:rgba(229,62,62,0.1);border:1px solid rgba(229,62,62,0.3);border-radius:6px;padding:5px 12px;font-size:0.72rem;font-family:var(--mono);color:#FC8181;text-align:right}
+
+  .legend{display:flex;gap:18px;padding:12px 40px;background:rgba(0,0,0,0.2);border-bottom:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;align-items:center}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--mid)}
+  .ls{width:13px;height:13px;border-radius:3px;flex-shrink:0}
+
+  .map-wrap{padding:26px 40px 40px;max-width:1400px;margin:0 auto}
+
+  /* TRIGGER */
+  .trigger-box{
+    background:linear-gradient(135deg,rgba(56,189,248,0.07),rgba(56,189,248,0.02));
+    border:1.5px solid rgba(56,189,248,0.22);
+    border-radius:12px;padding:16px 22px;
+    display:grid;grid-template-columns:auto 1fr auto;
+    gap:16px;align-items:center;margin-bottom:18px;
+  }
+  .trigger-icon{font-size:2rem}
+  .trigger-text h3{font-size:0.93rem;font-weight:800;color:var(--white);margin-bottom:4px}
+  .trigger-text p{font-size:0.77rem;color:var(--light);line-height:1.5}
+  .trigger-text .reg{font-size:0.69rem;font-family:var(--mono);color:var(--c1acc);margin-top:4px}
+  .trigger-refs{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+  .ref-chip{border-radius:10px;padding:2px 9px;font-size:0.67rem;font-family:var(--mono);white-space:nowrap}
+  .chip-eu{background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:var(--c1acc)}
+  .chip-fda{background:rgba(251,146,60,0.12);border:1px solid rgba(251,146,60,0.28);color:var(--c2acc)}
+  .chip-usp{background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.28);color:var(--c3acc)}
+  .chip-iso{background:rgba(232,121,249,0.12);border:1px solid rgba(232,121,249,0.28);color:var(--c4acc)}
+
+  /* CONTROL TYPE BAR */
+  .grades-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+  .grade-card{border-radius:8px;padding:10px 13px;border:1px solid}
+  .grade-a{background:rgba(229,62,62,0.08);border-color:rgba(229,62,62,0.3)}
+  .grade-b{background:rgba(245,166,35,0.07);border-color:rgba(245,166,35,0.3)}
+  .grade-c{background:rgba(56,189,248,0.07);border-color:rgba(56,189,248,0.25)}
+  .grade-d{background:rgba(52,211,153,0.06);border-color:rgba(52,211,153,0.22)}
+  .grade-card h4{font-size:0.73rem;font-weight:800;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.8px}
+  .grade-a h4{color:#FC8181}
+  .grade-b h4{color:var(--gold)}
+  .grade-c h4{color:var(--c1acc)}
+  .grade-d h4{color:var(--c3acc)}
+  .grade-card p{font-size:0.68rem;color:var(--light);line-height:1.45}
+  .grade-limits{display:flex;flex-direction:column;gap:2px;margin-top:5px}
+  .limit-row{font-size:0.64rem;font-family:var(--mono);color:var(--mid)}
+  .limit-row span{color:var(--white)}
+
+  /* MAIN GRID */
+  .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+
+  .design-col{display:flex;flex-direction:column;gap:12px}
+
+  /* PHASES */
+  .phase-col{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.07)}
+  .phase-header{padding:10px 14px;font-size:0.7rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;display:flex;flex-direction:column;gap:1px}
+  .phase-header .phase-num{font-size:0.62rem;opacity:0.7;font-family:var(--mono)}
+  .ph1 .phase-header{background:#041220;color:var(--c1acc);border-bottom:2px solid var(--c1acc)}
+  .ph2 .phase-header{background:#140C04;color:var(--c2acc);border-bottom:2px solid var(--c2acc)}
+  .ph3 .phase-header{background:#041A10;color:var(--c3acc);border-bottom:2px solid var(--c3acc)}
+  .ph4 .phase-header{background:#140618;color:var(--c4acc);border-bottom:2px solid var(--c4acc)}
+  .ph1 .phase-body{background:var(--c1)}
+  .ph2 .phase-body{background:var(--c2)}
+  .ph3 .phase-body{background:var(--c3)}
+  .ph4 .phase-body{background:var(--c4)}
+  .phase-body{padding:13px;display:flex;flex-direction:column;gap:0}
+
+  .node{border-radius:6px;padding:8px 10px}
+  .node-action{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09)}
+  .ph1 .node-action{border-left:3px solid var(--c1acc)}
+  .ph2 .node-action{border-left:3px solid var(--c2acc)}
+  .ph3 .node-action{border-left:3px solid var(--c3acc)}
+  .ph4 .node-action{border-left:3px solid var(--c4acc)}
+  .node-decision{background:rgba(245,166,35,0.07);border:1.5px solid var(--gold);border-radius:6px;text-align:center}
+  .node-critical{background:rgba(229,62,62,0.08);border:1.5px solid rgba(229,62,62,0.32);border-radius:6px}
+  .node-title{font-size:0.72rem;font-weight:700;color:var(--white);margin-bottom:2px;display:flex;align-items:center;gap:4px}
+  .step-num{border-radius:50%;width:15px;height:15px;font-size:0.59rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono)}
+  .ph1 .step-num{background:rgba(56,189,248,0.2);color:var(--c1acc)}
+  .ph2 .step-num{background:rgba(251,146,60,0.2);color:var(--c2acc)}
+  .ph3 .step-num{background:rgba(52,211,153,0.2);color:var(--c3acc)}
+  .ph4 .step-num{background:rgba(232,121,249,0.2);color:var(--c4acc)}
+  .node-body{font-size:0.69rem;color:var(--light);line-height:1.45}
+  .node-reg{font-size:0.62rem;font-family:var(--mono);color:var(--mid);margin-top:3px}
+  .arrow{text-align:center;font-size:0.8rem;padding:2px 0;line-height:1}
+  .ph1 .arrow{color:var(--c1acc)}
+  .ph2 .arrow{color:var(--c2acc)}
+  .ph3 .arrow{color:var(--c3acc)}
+  .ph4 .arrow{color:var(--c4acc)}
+  .decision-q{font-size:0.72rem;font-weight:700;color:var(--gold);margin-bottom:3px}
+  .d-opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:3px}
+  .opt-y{color:var(--green);font-size:0.65rem;font-weight:700;font-family:var(--mono)}
+  .opt-n{color:var(--red);font-size:0.65rem;font-weight:700;font-family:var(--mono)}
+
+  .response-col{display:flex;flex-direction:column;gap:12px}
+
+  /* HAZARD CATEGORIES */
+  .limits-box{background:rgba(0,0,0,0.2);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;overflow:hidden}
+  .limits-header{background:rgba(255,255,255,0.05);padding:10px 16px;font-size:0.72rem;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:1.2px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .limits-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+  .limit-card{border-radius:7px;padding:10px 13px;border:1px solid}
+  .lc-alert{background:rgba(245,166,35,0.08);border-color:rgba(245,166,35,0.28)}
+  .lc-action{background:rgba(229,62,62,0.08);border-color:rgba(229,62,62,0.28)}
+  .lc-spec{background:rgba(56,189,248,0.06);border-color:rgba(56,189,248,0.2)}
+  .lc-al h4{color:var(--gold)}
+  .lc-ac h4{color:#FC8181}
+  .lc-sp h4{color:var(--c1acc)}
+  .limit-card h4{font-size:0.72rem;font-weight:800;margin-bottom:4px}
+  .limit-card p{font-size:0.68rem;color:var(--light);line-height:1.45}
+  .limit-card .stat{font-size:0.65rem;font-family:var(--mono);color:var(--mid);margin-top:3px}
+
+  /* HAZARD EVALUATION CRITERIA */
+  .exceed-box{background:rgba(229,62,62,0.05);border:1.5px solid rgba(229,62,62,0.22);border-radius:10px;padding:14px 16px}
+  .exceed-box h3{font-size:0.74rem;font-weight:700;color:#FC8181;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .exceed-steps{display:flex;flex-direction:column;gap:7px}
+  .exceed-step{background:rgba(229,62,62,0.07);border:1px solid rgba(229,62,62,0.15);border-radius:5px;padding:7px 10px;font-size:0.69rem;color:var(--light);line-height:1.45}
+  .exceed-step strong{color:#FC8181;display:block;font-size:0.67rem;margin-bottom:1px}
+
+  /* KEY OUTPUTS */
+  .trend-box{background:rgba(52,211,153,0.05);border:1.5px solid rgba(52,211,153,0.2);border-radius:10px;padding:14px 16px}
+  .trend-box h3{font-size:0.74rem;font-weight:700;color:var(--c3acc);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .trend-items{display:flex;flex-direction:column;gap:7px}
+  .trend-item{background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.14);border-radius:5px;padding:7px 10px;font-size:0.69rem;color:var(--light);line-height:1.45}
+  .trend-item strong{color:var(--c3acc);display:block;font-size:0.67rem;margin-bottom:1px}
+
+  /* QUALITY ELEMENTS */
+  .ccs-box{background:rgba(232,121,249,0.05);border:1.5px solid rgba(232,121,249,0.2);border-radius:10px;padding:14px 16px}
+  .ccs-box h3{font-size:0.74rem;font-weight:700;color:var(--c4acc);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .ccs-items{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .ccs-item{background:rgba(232,121,249,0.06);border:1px solid rgba(232,121,249,0.14);border-radius:5px;padding:7px 10px;font-size:0.68rem;color:var(--light);line-height:1.45}
+  .ccs-item strong{color:var(--c4acc);display:block;font-size:0.66rem;margin-bottom:1px}
+
+  /* BOTTOM */
+  .bottom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .rule-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-top:2px solid var(--c1acc);border-radius:7px;padding:11px 12px}
+  .rule-card h4{font-size:0.68rem;font-weight:700;color:var(--c1acc);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.8px}
+  .rule-card p{font-size:0.67rem;color:var(--light);line-height:1.47}
+  .rule-card.red-card{border-top-color:var(--red)}
+  .rule-card.red-card h4{color:#FC8181}
+
+  .footer{border-top:1px solid rgba(255,255,255,0.08);padding:12px 40px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;font-size:0.68rem;color:var(--mid);flex-wrap:wrap;gap:8px}
+  .footer a{color:var(--teal);text-decoration:none}
+  .footer-badge{background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);border-radius:4px;padding:2px 7px;font-family:var(--mono);font-size:0.64rem;color:var(--c1acc)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo"><span>GMP</span><span>ify</span></div>
+    <h1>Medical Device UDI and Labeling <em>Workflow</em></h1>
+    <div class="header-sub">21 CFR 801 Subpart B &nbsp;|&nbsp; 21 CFR Part 830 &nbsp;|&nbsp; 21 CFR 820.45 (QMSR) &nbsp;|&nbsp; From Assignment to GUDID</div>
+  </div>
+  <div class="header-right">
+    <div class="reg-badge">
+      21 CFR 801.20 &nbsp;·&nbsp; 801.40 &nbsp;·&nbsp; 801.45<br>
+      21 CFR 830.310 &nbsp;·&nbsp; 830.330 &nbsp;·&nbsp; 820.45 (QMSR)
+    </div>
+    <div class="stat-badge">
+      Label, package, database, and file<br>
+      must all show the same device identifier
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="ls" style="background:#38BDF8"></div>Phase 1 - Scope and Assign</div>
+  <div class="legend-item"><div class="ls" style="background:#FB923C"></div>Phase 2 - Apply the UDI</div>
+  <div class="legend-item"><div class="ls" style="background:#34D399"></div>Phase 3 - Control Labeling Operations</div>
+  <div class="legend-item"><div class="ls" style="background:#E879F9"></div>Phase 4 - Submit and Maintain</div>
+  <div class="legend-item"><div class="ls" style="background:transparent;border:2px solid #F5A623;transform:rotate(45deg);width:11px;height:11px"></div>Decision point</div>
+  <div class="legend-item" style="margin-left:auto;font-family:var(--mono);font-size:0.68rem;color:var(--c1acc)">GMPify Procedural Map Series</div>
+</div>
+
+<div class="map-wrap">
+
+  <div class="trigger-box">
+    <div class="trigger-icon">&#128230;</div>
+    <div class="trigger-text">
+      <h3>UDI and Labeling - One Identifier, Four Places It Must Match</h3>
+      <p>The label and package of every medical device must bear a unique device identifier, unless an exception applies. The identifier must appear in plain text and in machine-readable form, and the labeler must submit device identification data to FDA's Global Unique Device Identification Database. Under the QMSR, 21 CFR 820.45 requires procedures for labeling and packaging integrity, examination for accuracy before release, and mix-up prevention. This map follows the pathway from deciding what needs a UDI, through applying it, controlling labeling operations, and submitting and maintaining GUDID data.</p>
+      <div class="reg">21 CFR 801.20 &nbsp;·&nbsp; 801.40 &nbsp;·&nbsp; 830.320 &nbsp;·&nbsp; 820.45</div>
+    </div>
+    <div class="trigger-refs">
+      <div class="ref-chip chip-fda">21 CFR 801 Subpart B</div>
+      <div class="ref-chip chip-fda">21 CFR Part 830</div>
+      <div class="ref-chip chip-fda">21 CFR 820.45</div>
+    </div>
+  </div>
+
+  <div class="grades-bar">
+    <div class="grade-card grade-a">
+      <h4>Device Identifier (DI)</h4>
+      <p>A mandatory, fixed portion of a UDI that identifies the labeler and the specific version or model of a device.</p>
+      <div class="grade-limits">
+        <div class="limit-row">Basis: <span>21 CFR 801.3</span></div>
+      </div>
+    </div>
+    <div class="grade-card grade-b">
+      <h4>Production Identifier (PI)</h4>
+      <p>A conditional, variable portion. If the label carries a lot or batch number, serial number, manufacturing date, or expiration date, it must be in the PI.</p>
+      <div class="grade-limits">
+        <div class="limit-row">Basis: <span>21 CFR 801.40</span></div>
+      </div>
+    </div>
+    <div class="grade-card grade-c">
+      <h4>Labeling Controls</h4>
+      <p>Procedures must keep labeling and packaging intact, inspected, stored, and handled, and labeling must be examined for accuracy before release.</p>
+      <div class="grade-limits">
+        <div class="limit-row">Basis: <span>21 CFR 820.45</span></div>
+      </div>
+    </div>
+    <div class="grade-card grade-d">
+      <h4>GUDID Submission</h4>
+      <p>The labeler submits required device data to GUDID electronically. The production identifier is not submitted.</p>
+      <div class="grade-limits">
+        <div class="limit-row">Basis: <span>21 CFR 830.320</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <div class="design-col">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="phase-col ph1">
+          <div class="phase-header">
+            <div class="phase-num">Phase 1</div>
+            Scope and Assign
+          </div>
+          <div class="phase-body">
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">1</span>Determine which devices need a UDI</div>
+              <div class="node-body">Every device label and package must bear a UDI unless an exception applies, such as a Class I device with a UPC or a Class I device that is exempt from CGMP.</div>
+              <div class="node-reg">21 CFR 801.20, 801.30</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">2</span>Choose an FDA-accredited issuing agency</div>
+              <div class="node-body">Assign device identifiers using the system of an FDA-accredited issuing agency, one DI for each version or model.</div>
+              <div class="node-reg">21 CFR 830.100</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">3</span>Set labeling specifications in the device file</div>
+              <div class="node-body">Record the labeling and packaging specifications for the device in the medical device file.</div>
+              <div class="node-reg">21 CFR 820.45, ISO 13485 4.2.3</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">4</span>Design and approve the label and package</div>
+              <div class="node-body">Approve artwork and text under document control, including legibility and adhesion for the expected life of the device.</div>
+              <div class="node-reg">ISO 13485 4.2.4, 7.5.1</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-col ph2">
+          <div class="phase-header">
+            <div class="phase-num">Phase 2</div>
+            Apply the UDI
+          </div>
+          <div class="phase-body">
+            <div class="node node-decision">
+              <div class="decision-q">Is the device reused and reprocessed before each use?</div>
+              <div class="d-opts">
+                <span class="opt-y">YES &#8594; Yes: add a permanent direct mark</span>
+                <span class="opt-n">NO &#8594; No: label and package only</span>
+              </div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">5</span>Present the UDI in plain text and AIDC</div>
+              <div class="node-body">Show the UDI as easily readable text and in automatic identification and data capture form, and disclose AIDC on the label if it is not evident.</div>
+              <div class="node-reg">21 CFR 801.40</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">6</span>Put variable data in the production identifier</div>
+              <div class="node-body">Include lot or batch, serial number, manufacturing date, or expiration date in the PI when any of them appears on the label.</div>
+              <div class="node-reg">21 CFR 801.40</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">7</span>Handle direct marking and software cases</div>
+              <div class="node-body">Apply any required permanent mark, and for stand-alone software show the UDI at start-up or through a menu command.</div>
+              <div class="node-reg">21 CFR 801.45, 801.50</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="phase-col ph3">
+          <div class="phase-header">
+            <div class="phase-num">Phase 3</div>
+            Control Labeling Operations
+          </div>
+          <div class="phase-body">
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">8</span>Examine labeling for accuracy before release</div>
+              <div class="node-body">Check the correct UDI or UPC, expiration date, storage and handling instructions, and any additional processing instructions.</div>
+              <div class="node-reg">21 CFR 820.45(a)</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">9</span>Document the release of labeling</div>
+              <div class="node-body">Document the release of the labeling for use as a controlled record.</div>
+              <div class="node-reg">21 CFR 820.45(b), ISO 13485 4.2.5</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">10</span>Prevent mix-ups and inspect before use</div>
+              <div class="node-body">Set up labeling and packaging operations to prevent mix-ups, and inspect labeling before use against the device file, documenting the results.</div>
+              <div class="node-reg">21 CFR 820.45(c)</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-col ph4">
+          <div class="phase-header">
+            <div class="phase-num">Phase 4</div>
+            Submit and Maintain
+          </div>
+          <div class="phase-body">
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">11</span>Submit device data to GUDID</div>
+              <div class="node-body">The device identification contact submits the required data elements electronically, by the date the label must bear a UDI.</div>
+              <div class="node-reg">21 CFR 830.310, 830.320, 830.330(a)</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">12</span>Update GUDID when information changes</div>
+              <div class="node-body">Submit an update no later than the date the device is first labeled with the changed information, or within 10 business days if the change is not on the label.</div>
+              <div class="node-reg">21 CFR 830.330(b)</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-critical">
+              <div class="node-title"><span class="step-num">13</span>Reconcile label, GUDID, and device file</div>
+              <div class="node-body">Confirm the UDI on the label, the GUDID record, and the medical device file agree, and that complaint and adverse event records carry the UDI.</div>
+              <div class="node-reg">21 CFR 820.35, 830.330</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="response-col">
+
+      <div class="limits-box">
+        <div class="limits-header">UDI Elements (Overview)</div>
+        <div class="limits-body">
+          <div class="limit-card lc-alert">
+            <h4 class="lc-al">Device Identifier</h4>
+            <p>Fixed segment that identifies the labeler and the version or model. A new DI that replaces an old one is reported with the previous DI.</p>
+            <div class="stat">21 CFR 801.3, 830.310</div>
+          </div>
+          <div class="limit-card lc-action">
+            <h4 class="lc-ac">Production Identifier</h4>
+            <p>Variable segment for lot or batch, serial number, manufacturing date, and expiration date when they appear on the label. Not sent to GUDID.</p>
+            <div class="stat">21 CFR 801.40</div>
+          </div>
+          <div class="limit-card lc-spec">
+            <h4 class="lc-sp">Presentation</h4>
+            <p>Plain text plus AIDC on the label and package. Direct marking for reusable devices reprocessed before each use, unless an exception applies.</p>
+            <div class="stat">21 CFR 801.40, 801.45</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exceed-box">
+        <h3>When Labeling or UDI Data Does Not Match (Overview)</h3>
+        <div class="exceed-steps">
+          <div class="exceed-step">
+            <strong>Hold the labeling</strong>
+            Stop use of labeling or packaging that fails the accuracy examination.
+          </div>
+          <div class="exceed-step">
+            <strong>Check the devices affected</strong>
+            Establish which devices were labeled with the wrong content and whether they left control.
+          </div>
+          <div class="exceed-step">
+            <strong>Correct the record</strong>
+            Fix the label, the device file, or the GUDID record, whichever is wrong.
+          </div>
+          <div class="exceed-step">
+            <strong>Find the cause</strong>
+            Route a repeat or mix-up into CAPA and review the labeling controls.
+          </div>
+        </div>
+      </div>
+
+      <div class="trend-box">
+        <h3>Records to Keep (Overview)</h3>
+        <div class="trend-items">
+          <div class="trend-item">
+            <strong>Labeling specifications</strong>
+            Artwork, text, and labeling requirements in the device file.
+          </div>
+          <div class="trend-item">
+            <strong>Label release and inspection</strong>
+            Documented release and results of pre-use labeling inspection.
+          </div>
+          <div class="trend-item">
+            <strong>DI assignment and GUDID records</strong>
+            DI assignments, submissions, and updates with dates.
+          </div>
+          <div class="trend-item">
+            <strong>Complaint and service records</strong>
+            Records that carry any UDI or UPC for the device.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ccs-box" style="margin-bottom:16px">
+    <h3>Labeling and UDI Quality Elements</h3>
+    <div class="ccs-items">
+      <div class="ccs-item">
+        <strong>Correct DI Assignment</strong>
+        One DI for each version or model, from an accredited agency.
+      </div>
+      <div class="ccs-item">
+        <strong>Plain Text and AIDC</strong>
+        Both forms present and readable.
+      </div>
+      <div class="ccs-item">
+        <strong>Complete Production Identifier</strong>
+        Variable data on the label appears in the PI.
+      </div>
+      <div class="ccs-item">
+        <strong>Specified Labeling</strong>
+        Labeling is defined in the device file.
+      </div>
+      <div class="ccs-item">
+        <strong>Pre-Release Examination</strong>
+        Labeling is checked for accuracy before release or storage.
+      </div>
+      <div class="ccs-item">
+        <strong>Documented Release</strong>
+        Release of labeling is a controlled record.
+      </div>
+      <div class="ccs-item">
+        <strong>Mix-Up Prevention</strong>
+        Operations prevent the wrong label reaching the wrong device.
+      </div>
+      <div class="ccs-item">
+        <strong>Matching Data</strong>
+        Label, GUDID, and device file agree.
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="bottom-grid">
+    <div class="rule-card red-card">
+      <h4>Never do this</h4>
+      <p>Release labeling without examining the UDI or UPC, expiry, and handling instructions. Change a device and the label without checking whether a new DI is needed. Update GUDID after the label has already shipped. Leave different labelled products side by side on a packaging line.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Treat the label as a controlled record</h4>
+      <p>Artwork changes go through document control, and labeling release is documented. A label that is right on paper but wrong on the line is the usual failure.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Keep GUDID current</h4>
+      <p>Labeler data must be updated by the date the changed label is first used, or within 10 business days if the change is not on the label. A stale record is a finding waiting to happen.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Key regulations</h4>
+      <p>21 CFR 801 Subpart B - UDI labeling. 21 CFR Part 830 - UDI and GUDID. 21 CFR 820.45 - device labeling and packaging controls. 21 CFR 820.35 - records.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>
+    <strong style="color:var(--white)">GMPify Training</strong> &nbsp;&#183;&nbsp;
+    Medical Device UDI and Labeling Workflow &nbsp;&#183;&nbsp;
+    Built from 21 CFR 801 Subpart B, Part 830, and 820.45 (QMSR) &nbsp;&#183;&nbsp;
+    <a href="https://gmpify.com">gmpify.com</a>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <div class="footer-badge">GMPify Procedural Map Series</div>
+    <div class="footer-badge">Medical Device Series</div>
+    <div class="footer-badge">&#169; 2026 GMPify Training</div>
+  </div>
+</div>
+
+</body>
+</html>
