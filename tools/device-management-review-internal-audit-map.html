@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Device Management Review and Internal Audit Workflow | GMPify Training</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --navy:    #0A1520;
+    --navy2:   #0E1C2C;
+    --teal:    #00C2A8;
+    --gold:    #F5A623;
+    --amber:   #F97316;
+    --red:     #E53E3E;
+    --green:   #22C55E;
+    --light:   #CAD8E8;
+    --mid:     #6E90A0;
+    --white:   #FFFFFF;
+    --c1:      #081828;
+    --c2:      #181008;
+    --c3:      #082018;
+    --c4:      #180820;
+    --c1acc:   #38BDF8;
+    --c2acc:   #FB923C;
+    --c3acc:   #34D399;
+    --c4acc:   #E879F9;
+    --font: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--navy);color:var(--light);min-height:100vh}
+
+  .header{
+    background:linear-gradient(135deg,#050E18 0%,#0A1520 60%,#081020 100%);
+    border-bottom:2px solid var(--c1acc);
+    padding:28px 40px 24px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+  }
+  .header-left{flex:1}
+  .logo{font-size:1.05rem;font-weight:800;letter-spacing:-0.3px;margin-bottom:10px}
+  .logo span:first-child{color:var(--teal)}
+  .logo span:last-child{color:var(--white)}
+  .header h1{font-size:1.75rem;font-weight:800;color:var(--white);line-height:1.15;letter-spacing:-0.5px;margin-bottom:6px}
+  .header h1 em{color:var(--c1acc);font-style:normal}
+  .header-sub{font-size:0.82rem;color:var(--mid);font-family:var(--mono);letter-spacing:0.5px}
+  .header-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+  .reg-badge{background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:6px;padding:6px 12px;font-size:0.72rem;font-family:var(--mono);color:var(--c1acc);letter-spacing:0.5px;text-align:right;line-height:1.6}
+  .stat-badge{background:rgba(229,62,62,0.1);border:1px solid rgba(229,62,62,0.3);border-radius:6px;padding:5px 12px;font-size:0.72rem;font-family:var(--mono);color:#FC8181;text-align:right}
+
+  .legend{display:flex;gap:18px;padding:12px 40px;background:rgba(0,0,0,0.2);border-bottom:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;align-items:center}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--mid)}
+  .ls{width:13px;height:13px;border-radius:3px;flex-shrink:0}
+
+  .map-wrap{padding:26px 40px 40px;max-width:1400px;margin:0 auto}
+
+  /* TRIGGER */
+  .trigger-box{
+    background:linear-gradient(135deg,rgba(56,189,248,0.07),rgba(56,189,248,0.02));
+    border:1.5px solid rgba(56,189,248,0.22);
+    border-radius:12px;padding:16px 22px;
+    display:grid;grid-template-columns:auto 1fr auto;
+    gap:16px;align-items:center;margin-bottom:18px;
+  }
+  .trigger-icon{font-size:2rem}
+  .trigger-text h3{font-size:0.93rem;font-weight:800;color:var(--white);margin-bottom:4px}
+  .trigger-text p{font-size:0.77rem;color:var(--light);line-height:1.5}
+  .trigger-text .reg{font-size:0.69rem;font-family:var(--mono);color:var(--c1acc);margin-top:4px}
+  .trigger-refs{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+  .ref-chip{border-radius:10px;padding:2px 9px;font-size:0.67rem;font-family:var(--mono);white-space:nowrap}
+  .chip-eu{background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:var(--c1acc)}
+  .chip-fda{background:rgba(251,146,60,0.12);border:1px solid rgba(251,146,60,0.28);color:var(--c2acc)}
+  .chip-usp{background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.28);color:var(--c3acc)}
+  .chip-iso{background:rgba(232,121,249,0.12);border:1px solid rgba(232,121,249,0.28);color:var(--c4acc)}
+
+  /* CONTROL TYPE BAR */
+  .grades-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+  .grade-card{border-radius:8px;padding:10px 13px;border:1px solid}
+  .grade-a{background:rgba(229,62,62,0.08);border-color:rgba(229,62,62,0.3)}
+  .grade-b{background:rgba(245,166,35,0.07);border-color:rgba(245,166,35,0.3)}
+  .grade-c{background:rgba(56,189,248,0.07);border-color:rgba(56,189,248,0.25)}
+  .grade-d{background:rgba(52,211,153,0.06);border-color:rgba(52,211,153,0.22)}
+  .grade-card h4{font-size:0.73rem;font-weight:800;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.8px}
+  .grade-a h4{color:#FC8181}
+  .grade-b h4{color:var(--gold)}
+  .grade-c h4{color:var(--c1acc)}
+  .grade-d h4{color:var(--c3acc)}
+  .grade-card p{font-size:0.68rem;color:var(--light);line-height:1.45}
+  .grade-limits{display:flex;flex-direction:column;gap:2px;margin-top:5px}
+  .limit-row{font-size:0.64rem;font-family:var(--mono);color:var(--mid)}
+  .limit-row span{color:var(--white)}
+
+  /* MAIN GRID */
+  .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+
+  .design-col{display:flex;flex-direction:column;gap:12px}
+
+  /* PHASES */
+  .phase-col{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.07)}
+  .phase-header{padding:10px 14px;font-size:0.7rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;display:flex;flex-direction:column;gap:1px}
+  .phase-header .phase-num{font-size:0.62rem;opacity:0.7;font-family:var(--mono)}
+  .ph1 .phase-header{background:#041220;color:var(--c1acc);border-bottom:2px solid var(--c1acc)}
+  .ph2 .phase-header{background:#140C04;color:var(--c2acc);border-bottom:2px solid var(--c2acc)}
+  .ph3 .phase-header{background:#041A10;color:var(--c3acc);border-bottom:2px solid var(--c3acc)}
+  .ph4 .phase-header{background:#140618;color:var(--c4acc);border-bottom:2px solid var(--c4acc)}
+  .ph1 .phase-body{background:var(--c1)}
+  .ph2 .phase-body{background:var(--c2)}
+  .ph3 .phase-body{background:var(--c3)}
+  .ph4 .phase-body{background:var(--c4)}
+  .phase-body{padding:13px;display:flex;flex-direction:column;gap:0}
+
+  .node{border-radius:6px;padding:8px 10px}
+  .node-action{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09)}
+  .ph1 .node-action{border-left:3px solid var(--c1acc)}
+  .ph2 .node-action{border-left:3px solid var(--c2acc)}
+  .ph3 .node-action{border-left:3px solid var(--c3acc)}
+  .ph4 .node-action{border-left:3px solid var(--c4acc)}
+  .node-decision{background:rgba(245,166,35,0.07);border:1.5px solid var(--gold);border-radius:6px;text-align:center}
+  .node-critical{background:rgba(229,62,62,0.08);border:1.5px solid rgba(229,62,62,0.32);border-radius:6px}
+  .node-title{font-size:0.72rem;font-weight:700;color:var(--white);margin-bottom:2px;display:flex;align-items:center;gap:4px}
+  .step-num{border-radius:50%;width:15px;height:15px;font-size:0.59rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono)}
+  .ph1 .step-num{background:rgba(56,189,248,0.2);color:var(--c1acc)}
+  .ph2 .step-num{background:rgba(251,146,60,0.2);color:var(--c2acc)}
+  .ph3 .step-num{background:rgba(52,211,153,0.2);color:var(--c3acc)}
+  .ph4 .step-num{background:rgba(232,121,249,0.2);color:var(--c4acc)}
+  .node-body{font-size:0.69rem;color:var(--light);line-height:1.45}
+  .node-reg{font-size:0.62rem;font-family:var(--mono);color:var(--mid);margin-top:3px}
+  .arrow{text-align:center;font-size:0.8rem;padding:2px 0;line-height:1}
+  .ph1 .arrow{color:var(--c1acc)}
+  .ph2 .arrow{color:var(--c2acc)}
+  .ph3 .arrow{color:var(--c3acc)}
+  .ph4 .arrow{color:var(--c4acc)}
+  .decision-q{font-size:0.72rem;font-weight:700;color:var(--gold);margin-bottom:3px}
+  .d-opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:3px}
+  .opt-y{color:var(--green);font-size:0.65rem;font-weight:700;font-family:var(--mono)}
+  .opt-n{color:var(--red);font-size:0.65rem;font-weight:700;font-family:var(--mono)}
+
+  .response-col{display:flex;flex-direction:column;gap:12px}
+
+  /* HAZARD CATEGORIES */
+  .limits-box{background:rgba(0,0,0,0.2);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;overflow:hidden}
+  .limits-header{background:rgba(255,255,255,0.05);padding:10px 16px;font-size:0.72rem;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:1.2px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .limits-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+  .limit-card{border-radius:7px;padding:10px 13px;border:1px solid}
+  .lc-alert{background:rgba(245,166,35,0.08);border-color:rgba(245,166,35,0.28)}
+  .lc-action{background:rgba(229,62,62,0.08);border-color:rgba(229,62,62,0.28)}
+  .lc-spec{background:rgba(56,189,248,0.06);border-color:rgba(56,189,248,0.2)}
+  .lc-al h4{color:var(--gold)}
+  .lc-ac h4{color:#FC8181}
+  .lc-sp h4{color:var(--c1acc)}
+  .limit-card h4{font-size:0.72rem;font-weight:800;margin-bottom:4px}
+  .limit-card p{font-size:0.68rem;color:var(--light);line-height:1.45}
+  .limit-card .stat{font-size:0.65rem;font-family:var(--mono);color:var(--mid);margin-top:3px}
+
+  /* HAZARD EVALUATION CRITERIA */
+  .exceed-box{background:rgba(229,62,62,0.05);border:1.5px solid rgba(229,62,62,0.22);border-radius:10px;padding:14px 16px}
+  .exceed-box h3{font-size:0.74rem;font-weight:700;color:#FC8181;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .exceed-steps{display:flex;flex-direction:column;gap:7px}
+  .exceed-step{background:rgba(229,62,62,0.07);border:1px solid rgba(229,62,62,0.15);border-radius:5px;padding:7px 10px;font-size:0.69rem;color:var(--light);line-height:1.45}
+  .exceed-step strong{color:#FC8181;display:block;font-size:0.67rem;margin-bottom:1px}
+
+  /* KEY OUTPUTS */
+  .trend-box{background:rgba(52,211,153,0.05);border:1.5px solid rgba(52,211,153,0.2);border-radius:10px;padding:14px 16px}
+  .trend-box h3{font-size:0.74rem;font-weight:700;color:var(--c3acc);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .trend-items{display:flex;flex-direction:column;gap:7px}
+  .trend-item{background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.14);border-radius:5px;padding:7px 10px;font-size:0.69rem;color:var(--light);line-height:1.45}
+  .trend-item strong{color:var(--c3acc);display:block;font-size:0.67rem;margin-bottom:1px}
+
+  /* QUALITY ELEMENTS */
+  .ccs-box{background:rgba(232,121,249,0.05);border:1.5px solid rgba(232,121,249,0.2);border-radius:10px;padding:14px 16px}
+  .ccs-box h3{font-size:0.74rem;font-weight:700;color:var(--c4acc);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .ccs-items{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .ccs-item{background:rgba(232,121,249,0.06);border:1px solid rgba(232,121,249,0.14);border-radius:5px;padding:7px 10px;font-size:0.68rem;color:var(--light);line-height:1.45}
+  .ccs-item strong{color:var(--c4acc);display:block;font-size:0.66rem;margin-bottom:1px}
+
+  /* BOTTOM */
+  .bottom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .rule-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-top:2px solid var(--c1acc);border-radius:7px;padding:11px 12px}
+  .rule-card h4{font-size:0.68rem;font-weight:700;color:var(--c1acc);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.8px}
+  .rule-card p{font-size:0.67rem;color:var(--light);line-height:1.47}
+  .rule-card.red-card{border-top-color:var(--red)}
+  .rule-card.red-card h4{color:#FC8181}
+
+  .footer{border-top:1px solid rgba(255,255,255,0.08);padding:12px 40px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;font-size:0.68rem;color:var(--mid);flex-wrap:wrap;gap:8px}
+  .footer a{color:var(--teal);text-decoration:none}
+  .footer-badge{background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);border-radius:4px;padding:2px 7px;font-family:var(--mono);font-size:0.64rem;color:var(--c1acc)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo"><span>GMP</span><span>ify</span></div>
+    <h1>Medical Device Management Review and Internal Audit <em>Workflow</em></h1>
+    <div class="header-sub">ISO 13485:2016 Clauses 5.6 and 8.2.4 &nbsp;|&nbsp; 21 CFR 820.10(a) (QMSR) &nbsp;|&nbsp; Planned Oversight and Follow-Up</div>
+  </div>
+  <div class="header-right">
+    <div class="reg-badge">
+      ISO 13485:2016 Clause 5.6.1 &nbsp;·&nbsp; 5.6.2 &nbsp;·&nbsp; 5.6.3<br>
+      ISO 13485:2016 Clause 8.2.4 &nbsp;·&nbsp; 21 CFR 820.7 (QMSR)
+    </div>
+    <div class="stat-badge">
+      Planned, impartial, recorded;<br>
+      findings are verified, not just filed
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="ls" style="background:#38BDF8"></div>Phase 1 - Plan the Programme</div>
+  <div class="legend-item"><div class="ls" style="background:#FB923C"></div>Phase 2 - Audit</div>
+  <div class="legend-item"><div class="ls" style="background:#34D399"></div>Phase 3 - Hold Management Review</div>
+  <div class="legend-item"><div class="ls" style="background:#E879F9"></div>Phase 4 - Act and Verify</div>
+  <div class="legend-item"><div class="ls" style="background:transparent;border:2px solid #F5A623;transform:rotate(45deg);width:11px;height:11px"></div>Decision point</div>
+  <div class="legend-item" style="margin-left:auto;font-family:var(--mono);font-size:0.68rem;color:var(--c1acc)">GMPify Procedural Map Series</div>
+</div>
+
+<div class="map-wrap">
+
+  <div class="trigger-box">
+    <div class="trigger-icon">&#128269;</div>
+    <div class="trigger-text">
+      <h3>Management Review and Internal Audit - Oversight an Investigator Can Now Read</h3>
+      <p>Under the Quality Management System Regulation, the former management responsibility and quality audit requirements of 21 CFR 820.20 and 820.22 are replaced by ISO 13485:2016 clauses 5.6 and 8.2.4, which Part 820 incorporates by reference. FDA has stated that the QMSR does not keep the old 820.180(c) exception, so investigators may review management review records, internal audit reports, and supplier audit reports. This map follows the pathway from planning the audit programme through audit, management review, and action and verification.</p>
+      <div class="reg">ISO 13485:2016 Clauses 5.6 and 8.2.4 &nbsp;·&nbsp; 21 CFR 820.10(a) &nbsp;·&nbsp; 820.7</div>
+    </div>
+    <div class="trigger-refs">
+      <div class="ref-chip chip-iso">ISO 13485:2016 5.6</div>
+      <div class="ref-chip chip-iso">ISO 13485:2016 8.2.4</div>
+      <div class="ref-chip chip-fda">FDA QMSR FAQ</div>
+    </div>
+  </div>
+
+  <div class="grades-bar">
+    <div class="grade-card grade-a">
+      <h4>Internal Audit</h4>
+      <p>Audits at planned intervals check that the quality management system conforms and is effectively implemented, by objective and impartial auditors who do not audit their own work.</p>
+      <div class="grade-limits">
+        <div class="limit-row">Basis: <span>Clause 8.2.4</span></div>
+      </div>
+    </div>
+    <div class="grade-card grade-b">
+      <h4>Management Review</h4>
+      <p>Top management reviews the system at documented, planned intervals, using defined inputs and producing recorded outputs and actions.</p>
+      <div class="grade-limits">
+        <div class="limit-row">Basis: <span>Clauses 5.6.1 to 5.6.3</span></div>
+      </div>
+    </div>
+    <div class="grade-card grade-c">
+      <h4>Now Open to FDA Review</h4>
+      <p>FDA states it may inspect management review, internal audit, and supplier audit reports. The exception in former 820.180(c) is not kept.</p>
+      <div class="grade-limits">
+        <div class="limit-row">Basis: <span>FDA QMSR FAQ</span></div>
+      </div>
+    </div>
+    <div class="grade-card grade-d">
+      <h4>Follow-Up and Verification</h4>
+      <p>Responsible management acts without undue delay to eliminate nonconformities and their causes, and follow-up includes verifying the actions taken.</p>
+      <div class="grade-limits">
+        <div class="limit-row">Basis: <span>Clause 8.2.4</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <div class="design-col">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="phase-col ph1">
+          <div class="phase-header">
+            <div class="phase-num">Phase 1</div>
+            Plan the Programme
+          </div>
+          <div class="phase-body">
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">1</span>Document the audit and review procedures</div>
+              <div class="node-body">Define responsibilities and requirements for planning and conducting audits, reporting results, keeping records, and holding management reviews.</div>
+              <div class="node-reg">ISO 13485:2016 8.2.4, 5.6.1</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">2</span>Plan the audit programme from risk and history</div>
+              <div class="node-body">Plan audits considering the status and importance of processes and areas, and the results of previous audits.</div>
+              <div class="node-reg">ISO 13485:2016 8.2.4</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">3</span>Select objective and impartial auditors</div>
+              <div class="node-body">Choose auditors who are objective and impartial, and who do not audit their own work.</div>
+              <div class="node-reg">ISO 13485:2016 8.2.4</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">4</span>Define criteria, scope, interval, and methods</div>
+              <div class="node-body">Set the audit criteria, scope, interval, and methods for each audit before it starts.</div>
+              <div class="node-reg">ISO 13485:2016 8.2.4</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-col ph2">
+          <div class="phase-header">
+            <div class="phase-num">Phase 2</div>
+            Audit
+          </div>
+          <div class="phase-body">
+            <div class="node node-decision">
+              <div class="decision-q">Does the objective evidence meet the audit criteria?</div>
+              <div class="d-opts">
+                <span class="opt-y">YES &#8594; Yes: record the area as conforming</span>
+                <span class="opt-n">NO &#8594; No: record a nonconformity with its evidence</span>
+              </div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">5</span>Conduct the audit and collect objective evidence</div>
+              <div class="node-body">Examine records, observe work, and speak to staff, then compare what is found against the criteria.</div>
+              <div class="node-reg">ISO 13485:2016 8.2.4</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">6</span>Report the findings in writing</div>
+              <div class="node-body">Record the findings and report them to the management responsible for the area audited.</div>
+              <div class="node-reg">ISO 13485:2016 8.2.4</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">7</span>Act without undue delay</div>
+              <div class="node-body">The management responsible for the area eliminates detected nonconformities and their causes without undue delay.</div>
+              <div class="node-reg">ISO 13485:2016 8.2.4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="phase-col ph3">
+          <div class="phase-header">
+            <div class="phase-num">Phase 3</div>
+            Hold Management Review
+          </div>
+          <div class="phase-body">
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">8</span>Gather the review inputs</div>
+              <div class="node-body">Collect feedback, complaint handling, regulatory reporting, audit results, process and product monitoring, CAPA, prior follow-up, changes, and new regulatory requirements.</div>
+              <div class="node-reg">ISO 13485:2016 5.6.2</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">9</span>Hold the review at planned intervals</div>
+              <div class="node-body">Top management reviews the system for suitability, adequacy, and effectiveness at the documented intervals.</div>
+              <div class="node-reg">ISO 13485:2016 5.6.1</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">10</span>Record the outputs and decisions</div>
+              <div class="node-body">Record the improvements needed, product improvement, changes for new regulatory requirements, and resource needs.</div>
+              <div class="node-reg">ISO 13485:2016 5.6.3</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-col ph4">
+          <div class="phase-header">
+            <div class="phase-num">Phase 4</div>
+            Act and Verify
+          </div>
+          <div class="phase-body">
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">11</span>Assign actions with owners and dates</div>
+              <div class="node-body">Turn audit findings and review outputs into actions with a named owner and a due date, and route systemic issues to CAPA.</div>
+              <div class="node-reg">ISO 13485:2016 5.6.3, 8.5.2</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-action">
+              <div class="node-title"><span class="step-num">12</span>Verify the actions and report the verification</div>
+              <div class="node-body">Follow-up verifies the actions taken, and the results of that verification are reported.</div>
+              <div class="node-reg">ISO 13485:2016 8.2.4</div>
+            </div>
+            <div class="arrow">&#8595;</div>
+            <div class="node node-critical">
+              <div class="node-title"><span class="step-num">13</span>Carry open items into the next review</div>
+              <div class="node-body">Bring follow-up from previous reviews and open audit findings into the next management review input until they are closed.</div>
+              <div class="node-reg">ISO 13485:2016 5.6.2, 8.2.4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="response-col">
+
+      <div class="limits-box">
+        <div class="limits-header">Management Review Inputs (Overview)</div>
+        <div class="limits-body">
+          <div class="limit-card lc-alert">
+            <h4 class="lc-al">Feedback and Complaints</h4>
+            <p>Feedback, complaint handling, and reporting to regulatory authorities.</p>
+            <div class="stat">ISO 13485:2016 5.6.2</div>
+          </div>
+          <div class="limit-card lc-action">
+            <h4 class="lc-ac">Process and Product Performance</h4>
+            <p>Audit results, monitoring and measurement of processes and product, and corrective and preventive action.</p>
+            <div class="stat">ISO 13485:2016 5.6.2</div>
+          </div>
+          <div class="limit-card lc-spec">
+            <h4 class="lc-sp">Change and Improvement</h4>
+            <p>Follow-up from previous reviews, changes that could affect the system, recommendations for improvement, and new or revised regulatory requirements.</p>
+            <div class="stat">ISO 13485:2016 5.6.2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exceed-box">
+        <h3>When an Audit Finds a Nonconformity (Overview)</h3>
+        <div class="exceed-steps">
+          <div class="exceed-step">
+            <strong>Report it in writing</strong>
+            Report the nonconformity to the management responsible for the area.
+          </div>
+          <div class="exceed-step">
+            <strong>Correct it and address the cause</strong>
+            The area acts without undue delay to eliminate the nonconformity and its cause.
+          </div>
+          <div class="exceed-step">
+            <strong>Verify the action</strong>
+            Follow-up verifies the action and the verification results are reported.
+          </div>
+          <div class="exceed-step">
+            <strong>Look for the pattern</strong>
+            Trend findings and send systemic problems to CAPA and the next management review.
+          </div>
+        </div>
+      </div>
+
+      <div class="trend-box">
+        <h3>Records to Keep (Overview)</h3>
+        <div class="trend-items">
+          <div class="trend-item">
+            <strong>Audit programme and schedule</strong>
+            Plan, criteria, scope, interval, and auditor selection.
+          </div>
+          <div class="trend-item">
+            <strong>Audit reports</strong>
+            Findings, evidence, and the responsible management.
+          </div>
+          <div class="trend-item">
+            <strong>Management review record</strong>
+            Date, attendees, inputs considered, and discussion.
+          </div>
+          <div class="trend-item">
+            <strong>Outputs and actions</strong>
+            Decisions, owners, due dates, and verification of closure.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ccs-box" style="margin-bottom:16px">
+    <h3>Oversight Quality Elements</h3>
+    <div class="ccs-items">
+      <div class="ccs-item">
+        <strong>Planned Programme</strong>
+        Audits and reviews run at defined intervals.
+      </div>
+      <div class="ccs-item">
+        <strong>Risk-Based Scheduling</strong>
+        Audit frequency reflects process importance and past results.
+      </div>
+      <div class="ccs-item">
+        <strong>Objective, Impartial Auditors</strong>
+        Auditors do not audit their own work.
+      </div>
+      <div class="ccs-item">
+        <strong>Defined Criteria and Scope</strong>
+        Each audit has stated criteria, scope, and methods.
+      </div>
+      <div class="ccs-item">
+        <strong>Complete Review Inputs</strong>
+        Management review uses every required input.
+      </div>
+      <div class="ccs-item">
+        <strong>Recorded Outputs</strong>
+        Decisions on improvement, change, and resources are recorded.
+      </div>
+      <div class="ccs-item">
+        <strong>Timely Action</strong>
+        Nonconformities and causes are addressed without undue delay.
+      </div>
+      <div class="ccs-item">
+        <strong>Verified Follow-Up</strong>
+        Actions are verified, and open items carry into the next review.
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="bottom-grid">
+    <div class="rule-card red-card">
+      <h4>Never do this</h4>
+      <p>Let an auditor audit their own work. Hold a management review only before an inspection. Skip complaints or CAPA data as review inputs. Write findings in vague language to avoid scrutiny. Close an audit finding without verifying the action.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Write them as if an investigator will read them</h4>
+      <p>FDA has stated that it may inspect management review, internal audit, and supplier audit reports. Factual, specific records that show problems found and fixed serve you better than vague ones, and they match what ISO 13485 auditors already see.</p>
+    </div>
+    <div class="rule-card">
+      <h4>What changed under the QMSR</h4>
+      <p>The former 21 CFR 820.20 and 820.22 are replaced by ISO 13485 clauses 5.6 and 8.2.4. The exception in former 820.180(c) that kept these reports out of routine inspections is not carried over.</p>
+    </div>
+    <div class="rule-card">
+      <h4>Key standards</h4>
+      <p>ISO 13485:2016 Clause 5.6 - management review. Clause 8.2.4 - internal audit. Clause 8.5.2 - corrective action. 21 CFR 820.10(a) and 820.7 - QMS requirement and incorporation of ISO 13485.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>
+    <strong style="color:var(--white)">GMPify Training</strong> &nbsp;&#183;&nbsp;
+    Medical Device Management Review and Internal Audit Workflow &nbsp;&#183;&nbsp;
+    Built from ISO 13485:2016 Clauses 5.6 and 8.2.4 and 21 CFR Part 820 (QMSR) &nbsp;&#183;&nbsp;
+    <a href="https://gmpify.com">gmpify.com</a>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <div class="footer-badge">GMPify Procedural Map Series</div>
+    <div class="footer-badge">Medical Device Series</div>
+    <div class="footer-badge">&#169; 2026 GMPify Training</div>
+  </div>
+</div>
+
+</body>
+</html>
