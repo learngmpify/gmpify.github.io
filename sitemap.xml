@@ -191,6 +191,11 @@
   <url><loc>https://gmpify.com/blog/stability-programs-fda-warning-letters-2026.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://gmpify.com/blog/supplier-qualification-fda-warning-letters-2026.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
 
+  <url><loc>https://gmpify.com/courses/part-111-quality-control-material-review-decisions.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/part-111-manufacturing-packaging-labeling-operations.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/part-111-holding-distribution-returned-supplements.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/dietary-supplement-contract-manufacturing-brand-owner-responsibility.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
   <!-- Legal -->
   <url><loc>https://gmpify.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://gmpify.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
