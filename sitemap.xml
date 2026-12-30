@@ -201,4 +201,28 @@
   <url><loc>https://gmpify.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://gmpify.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 
+  <url><loc>https://gmpify.com/medical-device.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gmpify.com/medical-device-gmp-maps.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gmpify.com/tools/device-capa-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-complaint-handling-mdr-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-corrections-removals-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-design-controls-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-design-development-file-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-document-record-controls-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-fda-inspection-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-management-review-internal-audit-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-nonconforming-product-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-process-software-validation-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-production-process-controls-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-risk-management-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-supplier-purchasing-controls-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/tools/device-udi-labeling-map.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/medical-device-design-controls-qmsr.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/medical-device-capa-qmsr.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/medical-device-complaint-handling-mdr-reporting.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/medical-device-risk-management-iso-14971.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/medical-device-supplier-purchasing-controls.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/medical-device-production-process-controls.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/medical-device-process-software-validation.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gmpify.com/courses/medical-device-nonconforming-product-control.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
